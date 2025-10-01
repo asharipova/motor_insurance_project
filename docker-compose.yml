@@ -1,0 +1,20 @@
+services:
+  motorinsuranceapp:
+    build: .
+    container_name: motor-insurance-container
+    volumes:
+      - .:/code # bind mount works if source code needs to be accessed locally
+      - sqlite-data:/code/db # docker volume persist data outside container and shares between the containers
+    command:
+  
+  sqlite:
+    container_name: sqlite-container
+    image: alpine/sqlite:latest
+    volumes:
+      - sqlite-data:/code/db
+    tty: true
+    command: ["sh"]
+  
+volumes:
+  sqlite-data:
+  

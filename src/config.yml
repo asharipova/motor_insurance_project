@@ -1,0 +1,4 @@
+data_output: '.\data'
+file_logging_level: DEBUG
+console_logging_level: DEBUG
+log_file_name: 'motor_insurance_ingest.log'
